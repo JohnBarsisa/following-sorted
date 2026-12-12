@@ -1,0 +1,13 @@
+{
+  "manifest_version":3,
+  "name":"Following, sorted — browser companion",
+  "version":"0.1.0",
+  "description":"Capture the Instagram account lists you review in your own browser and send them to your private Following, sorted app.",
+  "permissions":["storage"],
+  "host_permissions":["https://www.instagram.com/*","https://following-sorted-jpiyady.jpiyady.chatgpt.site/*"],
+  "background":{"service_worker":"background.js"},
+  "content_scripts":[
+    {"matches":["https://www.instagram.com/*"],"js":["capture-core.js","capture.js"],"run_at":"document_idle"},
+    {"matches":["https://following-sorted-jpiyady.jpiyady.chatgpt.site/*"],"js":["bridge.js"],"run_at":"document_idle"}
+  ]
+}
