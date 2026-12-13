@@ -1,6 +1,6 @@
 # Following, sorted
 
-A browser-local Instagram list review app for main and secondary accounts. Deployed privately with ChatGPT Sites. No passwords, cookies, exported lists, or personal review data are committed to this repository.
+A browser-local Instagram list review app for main and secondary accounts. Source is public with the owner's approval; account lists and review decisions stay in the user's browser. No passwords, cookies, exported lists, or personal review data are committed to this repository.
 
 ## Data access
 
@@ -29,8 +29,12 @@ No runtime dependencies. `npm test` runs import, filter, migration, capture-pars
 
 ## Hosting and GitHub Pages
 
-The existing app remains private on ChatGPT Sites. Source is versioned in its hosted Git repository.
+- Public source: https://github.com/JohnBarsisa/following-sorted
+- GitHub Pages target: https://johnbarsisa.github.io/following-sorted/
+- Original private deployment: https://following-sorted-jpiyady.jpiyady.chatgpt.site
 
-An optional GitHub Pages workflow is provided and runs manually. GitHub Pages hosts only static frontend files and does not provide an Instagram backend or this deployment's ChatGPT access gate. Pages sites are generally public even when the source repository is private. Check account plan and audience before enabling. No user account lists or backups should ever be committed.
+The Pages workflow tests the source, generates the companion/source ZIPs, and deploys dist/ on pushes to main or manual dispatch. Both approved app addresses are supported by companion version 0.2.0; other projects on the Pages domain are not authorised.
 
-For a separate private GitHub repository, push this source there. Enable Pages with GitHub Actions only if that hosting and audience are intended, then run the manual workflow. GitHub login/permissions are required; a repo or deployment is not created merely by having this workflow file.
+For local development, run `node scripts/package-distributions.mjs` before serving dist/ if you need the download links. No runtime dependencies are required.
+
+GitHub Pages is static hosting; it does not provide an Instagram backend or the original deployment's ChatGPT sign-in gate. No account lists, credentials or backups should be committed. Browser storage is separate for the two app origins; use a downloaded backup to move an existing review workspace.
