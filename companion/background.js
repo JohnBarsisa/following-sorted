@@ -1,11 +1,14 @@
 const APP='https://following-sorted-jpiyady.jpiyady.chatgpt.site';
+function isApp(value){
+  try{const url=new URL(value);return url.origin===APP||(url.origin==='https://johnbarsisa.github.io'&&url.pathname.startsWith('/following-sorted/'))}catch{return false}
+}
 const ROLES={main:{owner:'jpiyady',list:'following'},followers:{owner:'jpiyady',list:'followers'},finsta:{owner:'digitonka',list:'following'}};
 const validName=n=>typeof n==='string'&&/^[a-z0-9._]{1,30}$/.test(n);
 function origin(url){try{return new URL(url).origin}catch{return ''}}
 chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   (async()=>{
     const source=origin(sender.tab?.url||'');
-    if(source===APP){
+    if(isApp(sender.tab?.url||'')){
       if(message.action==='ping')return {ok:true,version:chrome.runtime.getManifest().version};
       if(message.action==='snapshots'){const data=await chrome.storage.local.get('snapshots');return {ok:true,snapshots:data.snapshots||{}}}
       if(message.action==='start'&&ROLES[message.role]){
